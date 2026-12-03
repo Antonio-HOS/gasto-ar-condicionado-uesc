@@ -194,6 +194,11 @@
             transition: background 160ms ease-out, color 160ms ease-out, border-color 160ms ease-out;
         }
 
+        a.btn {
+            display: inline-block;
+            text-decoration: none;
+        }
+
         .btn-ghost {
             background: transparent;
             color: var(--forest);
@@ -296,6 +301,8 @@
             overflow-wrap: anywhere;
         }
 
+        .hero-download { margin: 28px 0 0; }
+
         .wireframe {
             position: relative;
             width: min(100%, 380px);
@@ -327,6 +334,23 @@
             display: block;
             transform-origin: center;
             animation: board-float 6s ease-in-out infinite;
+        }
+
+        .hero-proto {
+            grid-template-columns: minmax(0, 1fr) minmax(280px, 448px);
+            align-items: center;
+        }
+
+        .wireframe.wireframe-proto {
+            width: min(100%, 432px);
+            aspect-ratio: auto;
+        }
+
+        .wireframe-sheet.wireframe-proto img {
+            position: relative;
+            inset: auto;
+            width: 100%;
+            height: auto;
         }
 
         @keyframes board-float {
@@ -502,6 +526,56 @@
 
         .block > .shell > p,
         .card p { margin: 0 0 14px; }
+
+        .uso-player {
+            width: 60%;
+            margin: 22px auto 0;
+            max-width: 100%;
+            min-width: 0;
+            border: 1px solid var(--line-strong);
+            background: var(--paper);
+        }
+
+        .uso-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .uso-top .cell-label { margin: 0; }
+
+        .uso-time {
+            margin: 0;
+            font-family: var(--mono);
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--grid);
+        }
+
+        .uso-player video {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+            height: auto;
+            aspect-ratio: 16 / 9;
+            background: #1c1c1a;
+            object-fit: contain;
+            accent-color: var(--forest);
+        }
+
+        .uso-player figcaption {
+            margin: 0;
+            padding: 12px 14px 14px;
+            border-top: 1px solid var(--line);
+            color: var(--grid);
+            font-size: 0.95rem;
+        }
 
         .bento {
             display: grid;
@@ -1269,6 +1343,7 @@
         }
 
         @media (max-width: 900px) {
+            .hero.hero-proto,
             .hero,
             .split,
             .bento,
@@ -1284,6 +1359,8 @@
             .case-frame { justify-self: stretch; width: 100%; max-width: none; }
 
             .wireframe { max-width: 380px; }
+
+            .wireframe.wireframe-proto { max-width: 432px; justify-self: center; }
 
             .grid-form { grid-template-columns: 1fr; }
             .grid-form .input-group:last-child { grid-column: auto; }
@@ -1377,17 +1454,34 @@
 <main>
     <section id="view-gasto" class="view" aria-labelledby="titulo-gasto">
         <div class="shell">
-            <header class="hero">
+            <header class="hero hero-proto">
                 <div>
                     <p class="status-badge"><span></span>Relatório · Bahia</p>
                     <h1 id="titulo-gasto">Gasto com ar-condicionado na UESC</h1>
                     <p class="hero-kicker">Estimativa mensal para aparelhos split na Bahia, com comparativo entre o modelo convencional, a tecnologia Inverter e o consumo do ESP32 usado no monitoramento.</p>
                 </div>
-                <div class="wireframe wireframe-sheet">
-                    <img src="esp32.webp" alt="Placa ESP32 DevKit V1 vista de cima, com módulo ESP-WROOM-32, conector micro-USB e botões EN e BOOT.">
+                <div class="wireframe wireframe-sheet wireframe-proto">
+                    <img src="prototiopo.png" alt="Protótipo aberto: case impressa com a tampa ao lado, gravada com Antonio Henrique, ESP32, bateria 18650, fios e LED infravermelho.">
                 </div>
             </header>
         </div>
+
+        <section class="block uso" aria-labelledby="titulo-uso">
+            <div class="shell">
+                <h2 id="titulo-uso" class="plain">O protótipo na sala</h2>
+                <p>O notebook abre o painel do ESP32. O módulo na mesa envia o infravermelho e liga ou desliga o split.</p>
+                <figure class="uso-player">
+                    <div class="uso-top">
+                        <p class="cell-label">Em uso</p>
+                        <p class="uso-time">24 segundos</p>
+                    </div>
+                    <video id="video-uso" autoplay muted loop playsinline controls preload="auto" poster="usando-poster.jpg">
+                        <source src="usando.mp4" type="video/mp4">
+                    </video>
+                    <figcaption>Painel no notebook, protótipo na mesa e o aparelho na parede.</figcaption>
+                </figure>
+            </div>
+        </section>
 
         <section class="block" aria-labelledby="parametros">
             <div class="shell">
@@ -1632,6 +1726,7 @@
                     <p class="status-badge"><span></span>Firmware · ESP32</p>
                     <h1 id="titulo-codigo">Detalhes do código</h1>
                     <p class="hero-kicker">O sketch <code>sistema_web_desligar_ar-condiconando_PEI_III.ino</code> roda num ESP32 e liga ou desliga o ar-condicionado TCL por infravermelho. O painel e a API ficam no próprio módulo.</p>
+                    <p class="hero-download"><a class="btn btn-solid" href="sistema_web_desligar_ar-condiconando_PEI_III.ino" download>Baixar o código</a></p>
                 </div>
                 <figure class="topology">
                     <div class="topology-frame" role="img" aria-label="Três nós em órbita ao redor do ESP32: rede, relógio e painel.">
@@ -2152,6 +2247,7 @@ portal   fortigate</pre>
                             <li>Selecione a porta que apareceu com o cabo e use Upload. Se a placa não responder em “Connecting”, segure BOOT, toque em EN e solte BOOT.</li>
                             <li>Abra o monitor serial em <strong>115200</strong>. A linha esperada cita o emissor TCL112AC no pino 4.</li>
                         </ol>
+                        <p class="hero-download"><a class="btn btn-solid" href="sistema_web_desligar_ar-condiconando_PEI_III.ino" download>Baixar o código</a></p>
                     </div>
                     <div class="stage ide">
                         <p class="ide-line">Placa · ESP32 Dev Module</p>
@@ -2322,7 +2418,7 @@ portal   fortigate</pre>
                             <h3>Jorge Lima de Oliveira Filho</h3>
                             <p>Doutor e professor do curso de Ciência da Computação da UESC. Orientador do trabalho.</p>
                             <div class="author-links">
-                                <a class="btn btn-ghost" href="https://www.escavador.com/sobre/10736670/jorge-otavio-oliveira-lima-filho" target="_blank" rel="noopener noreferrer">Currículo no Escavador</a>
+                                <a class="btn btn-ghost" href="https://www.escavador.com/sobre/4236336/jorge-lima-de-oliveira-filho" target="_blank" rel="noopener noreferrer">Currículo no Escavador</a>
                             </div>
                         </div>
                     </li>
@@ -2354,9 +2450,23 @@ portal   fortigate</pre>
         sobre: document.getElementById("view-sobre")
     };
 
+    const videoUso = document.getElementById("video-uso");
+
+    function syncVideoUso(name) {
+        if (!videoUso) return;
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (name === "gasto" && !reduce) {
+            const play = videoUso.play();
+            if (play) play.catch(() => {});
+        } else {
+            videoUso.pause();
+        }
+    }
+
     function showView(name, updateHash, keepPosition) {
         if (!views[name]) name = "gasto";
         document.documentElement.removeAttribute("data-start");
+        syncVideoUso(name);
 
         Object.entries(views).forEach(([key, el]) => {
             el.hidden = key !== name;
