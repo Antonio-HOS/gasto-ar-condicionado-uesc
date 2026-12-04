@@ -20,8 +20,8 @@ const char* WIFI_SSID = "Uesc2";
 const char* WIFI_PASSWORD = "Uesc@Convidado";
 
 // Portal cativo UESC
-const char* WIFI_USERNAME = "01202320094";
-const char* WIFI_USER_PASSWORD = "@PC2026.2";
+const char* WIFI_USERNAME = "seu usuário aqui";
+const char* WIFI_USER_PASSWORD = "sua senha aqui";
 
 // ---------------- API ----------------
 
